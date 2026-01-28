@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>مشروع نظرية البيان - بيان تفاعلي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>مشروع نظرية البيان - تمثيل بيان تفاعلي</h1>
+
+    <div class="container">
+        <div class="left-panel">
+            <div class="toolbar">
+                <button id="modeAddNode">إضافة عقدة</button>
+                <button id="modeAddEdge">إضافة وصلة</button>
+                <button id="modeDelete">حذف</button>
+                <button id="toggleDirected">الوصلات: غير موجهة</button>
+            </div>
+            <canvas id="graphCanvas" width="800" height="520"></canvas>
+            <p class="hint">
+                اختر وضع العمل من الأعلى، ثم:
+                <br>إضافة عقدة: اضغط في المساحة البيضاء.
+                <br>إضافة وصلة: اضغط على عقدتين متتاليتين.
+                <br>سحب العقدة: اسحبها بالماوس.
+                <br>حذف: اضغط على عقدة أو وصلة.
+            </p>
+        </div>
+
+        <div class="right-panel">
+            <h2>معلومات البيان</h2>
+            <p><strong>عدد العقد:</strong> <span id="nodeCount">0</span></p>
+            <p><strong>عدد الوصلات:</strong> <span id="edgeCount">0</span></p>
+            <p><strong>نوع البيان:</strong> <span id="graphType">-</span></p>
+            <p><strong>هل البيان متصل؟</strong> <span id="isConnected">-</span></p>
+            <p><strong>هل البيان يحتوي دورة؟</strong> <span id="hasCycle">-</span></p>
+            <p><strong>هل البيان شجرة؟</strong> <span id="isTree">-</span></p>
+
+            <h3>مصفوفة التجاور</h3>
+            <div id="adjacencyMatrix"></div>
+
+            <h3>خوارزميات DFS / BFS</h3>
+            <label>العقدة البداية:</label>
+            <input type="number" id="startNodeInput" min="0">
+            <button id="runBFS">تشغيل BFS</button>
+            <button id="runDFS">تشغيل DFS</button>
+            <p><strong>النتيجة:</strong> <span id="traversalResult"></span></p>
+
+            <h3>فحص المسار</h3>
+            <label>من العقدة:</label>
+            <input type="number" id="pathStart" min="0">
+            <label>إلى العقدة:</label>
+            <input type="number" id="pathEnd" min="0">
+            <button id="checkPath">فحص المسار</button>
+            <p><strong>نوع المسار:</strong> <span id="pathType">-</span></p>
+
+            <h3>المتمم (Complement)</h3>
+            <button id="buildComplement">إنشاء متمم البيان</button>
+
+            <h3>Eulerian / Hamiltonian</h3>
+            <button id="checkEulerian">فحص Eulerian</button>
+            <p><strong>حالة Eulerian:</strong> <span id="eulerianStatus">-</span></p>
+
+            <button id="checkHamiltonian">فحص Hamiltonian</button>
+            <p><strong>حالة Hamiltonian:</strong> <span id="hamiltonianStatus">-</span></p>
+
+            <h3>ترميز بروفير (Prüfer Code)</h3>
+            <button id="encodePrufer">توليد ترميز بروفير (للشجرة)</button>
+            <p><strong>Prüfer Code:</strong> <span id="pruferCode">-</span></p>
+
+            <hr>
+            <button id="clearGraph" class="danger">مسح البيان بالكامل</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
